@@ -56,11 +56,11 @@ def detect_black_borders(img: Image.Image) -> tuple:
 
     def row_is_black(y: int) -> bool:
         strip = gray.crop((0, y, w, min(h, y + 1)))
-        return max(strip.getdata()) < BLACK_THRESHOLD
+        return strip.getextrema()[1] < BLACK_THRESHOLD
 
     def col_is_black(x: int) -> bool:
         strip = gray.crop((x, 0, min(w, x + 1), h))
-        return max(strip.getdata()) < BLACK_THRESHOLD
+        return strip.getextrema()[1] < BLACK_THRESHOLD
 
     top = 0
     while top < h * (1 - MIN_CROP_RATIO) and row_is_black(top):
